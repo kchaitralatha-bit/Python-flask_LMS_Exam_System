@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'century garlic';
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #dfe9f3, #ffffff);
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.993);
+            backdrop-filter: blur(12px);
+            padding: 120px;
+            border-radius: 150px;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.15), 
+                        -10px -10px 20px rgba(255, 255, 255, 0.949);
+            animation: fadeIn 0.8s ease-in-out;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            color: #222;
+            font-weight: 800;
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            margin: 12px auto;
+            padding: 12px 20px;
+            width: 260px;
+            background: linear-gradient(to right, #4caf50, #00c853);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2), 
+                        -4px -4px 8px rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #060606, #060606);
+            transform: scale(1.05);
+            box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.25), 
+                        -6px -6px 12px rgba(255, 255, 255, 0.7);
+        }
+
+        .btn:last-child {
+            background: linear-gradient(to right, #00c853, #4caf50);
+        }
+
+        .btn:last-child:hover {
+            background: linear-gradient(to right, #090909, #050505);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Admin Dashboard</h1>
+        <p>Manage materials, students, and exams here.</p>
+        <button class="btn" onclick="location.href='/admin/add_materials'">📚 Add Materials</button>
+        <button class="btn" onclick="location.href='/admin/create_exam'">📝 Conduct Exam</button>
+        <a href="{{ url_for('student_performance') }}" class="btn">📊 View Student Performance</a>
+        <a href="/" class="btn">🏠 Go to Home</a>
+    </div>
+</body>
+</html>

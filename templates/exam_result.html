@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result</title>
+    <style>
+        .result-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            text-align: center;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        .correct { color: green; font-weight: bold; }
+        .incorrect { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="result-box">
+    <h2><b>Exam: {{ exam_title }}</b></h2>
+    <p><b>Your Answer:</b> {{ student_answer }}</p>
+    <p><b>Correct Answer:</b> {{ correct_option }}</p>
+    {% if is_correct %}
+        <p style="color:green; font-weight:bold">✅ Correct Answer! Well done.</p>
+    {% else %}
+        <p style="color:red; font-weight:bold">❌ Incorrect! Explanation: {{ explanation }}</p>
+    {% endif %}
+    <a href="{{ url_for('student_dashboard') }}">Go Back to Dashboard</a>
+
+</div>
+</body>
+</html>
+    

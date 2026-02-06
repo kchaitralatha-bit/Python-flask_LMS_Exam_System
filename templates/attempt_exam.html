@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attempt Exam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+        .container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .button {
+            padding: 10px 15px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .button:hover {
+            background: #0084ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ exam[2] }}</h1>
+        <p><strong>Subject:</strong> {{ exam[3] }}</p>
+
+        <form action="{{ url_for('submit_exam', exam_id=exam[0]) }}" method="post">
+            <p><strong>Question:</strong> {{ exam[4] }}</p>
+
+            <label><input type="radio" name="answer" value="A"> {{ exam[5] }}</label><br>
+            <label><input type="radio" name="answer" value="B"> {{ exam[6] }}</label><br>
+            <label><input type="radio" name="answer" value="C"> {{ exam[7] }}</label><br>
+            <label><input type="radio" name="answer" value="D"> {{ exam[8] }}</label><br>
+
+            <br>
+            <button type="submit" class="button">Submit Answer</button>
+        </form>
+
+        <br>
+        <a href="/student-dashboard.html" class="button">Back to Dashboard</a>
+    </div>
+</body>
+</html>

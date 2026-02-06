@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'century gothic';
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: radial-gradient(circle, #dfe9f3, #ffffff);}
+        .container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 100px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #333;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 5px;
+            display: none; /* Initially hidden */
+        }
+        .button {
+            padding: 10px 15px;
+            margin: 10px;
+            background: #04f22f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            background: #050505;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+    <script>
+        function toggleSection(sectionId) {
+            let section = document.getElementById(sectionId);
+            if (section.style.display === "none" || section.style.display === "") {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ student_name }}</h2>
+        <p>This is your student dashboard.</p>
+       
+
+        <!-- Buttons to Toggle Sections -->
+        <button class="button" onclick="toggleSection('study-materials')">📂 Study Materials</button>
+        <button class="button" onclick="toggleSection('available-exams')">📝 Attempt Exam</button>
+
+        <!-- 📂 Study Materials Section -->
+        <div class="section" id="study-materials">
+            <h2>📂 Study Materials</h2>
+            {% if materials %}
+                <ul>
+                    {% for material in materials %}
+                        <li>
+                            <strong>{{ material[1] }}</strong> - {{ material[2] }}<br>
+                            <a href="{{ material[3] }}" download class="button">Download</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No study materials available.</p>
+            {% endif %}
+        </div>
+
+        <!-- 📝 Available Exams -->
+        <div class="section" id="available-exams">
+            <h2>📝 Available Exams</h2>
+            {% if exams %}
+                <ul>
+                    {% for exam in exams %}
+                        <li>
+                            <strong>{{ exam[1] }}</strong> - {{ exam[2] }}<br>
+                            <a href="/student/exam/{{ exam[0] }}" class="button">Attempt Exam</a>
+
+                            {% if exam[0] in questions_dict %}
+                                <div>
+                                    {% for question in questions_dict[exam[0]] %}
+                                        <p><strong>Q:</strong> {{ question[0] }}</p>
+                                        <p><strong>A:</strong> {{ question[1] }}, 
+                                           <strong>B:</strong> {{ question[2] }}, 
+                                           <strong>C:</strong> {{ question[3] }}, 
+                                           <strong>D:</strong> {{ question[4] }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No exams available.</p>
+            {% endif %}
+        </div>
+
+        <br>
+        <a href="/" class="button">Logout</a>
+    </div>
+</body>
+</html>

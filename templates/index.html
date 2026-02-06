@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to LMS</title>
+    <style>
+        body {
+            font-family:'century gothic';
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content:  center;
+            align-items: center;
+            height: 100vh;
+            background: url("/static/images/bg.png") no-repeat center center/cover;
+}
+
+        .container {
+            text-align: center;
+    background: rgba(255, 255, 255, 0.9);   
+    padding: 40px;
+    border-radius: 100px;
+    box-shadow: 10px 4px 10px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    left: 65%; /* Move it slightly to the right */
+    transform: translateX(-50%); /* Keep it centered */
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            color: #666;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4facfe;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #0084ff;
+        }
+        .login-container {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .login-container label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .login-container input, .login-container select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .login-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #3d833f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .login-btn:hover {
+            background: #070707;
+        }
+    </style>
+    <script>
+        function redirectToNextPage() {
+            const userType = document.getElementById("user-type").value;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            
+            if (userType === "admin" && username === "admin" && password === "1234") {
+                window.location.href = "admin-dashboard.html";
+            } else if (userType === "student" && username === "student" && password === "1234") {
+                window.location.href = "student-dashboard.html";
+            } else {
+                alert("Invalid username or password!");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to "GyanKendra"</h1>
+              <p> "Education is Not Just Books, It’s the Lesson of Life."</p>
+        <div class="login-container">
+            <label for="user-type">Login as:</label>
+            <select id="user-type">
+                <option value="admin">Admin</option>
+                <option value="student">Student</option>
+            </select>
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Enter your username">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter your password">
+            <button class="login-btn" onclick="redirectToNextPage()">Login</button>
+        </div>
+    </div>
+</body>
+</html>
